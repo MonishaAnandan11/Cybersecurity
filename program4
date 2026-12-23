@@ -1,0 +1,35 @@
+import java.util.Scanner;
+import java.util.regex.Pattern;
+public class SQLInjectionDetection{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter username or input:");
+String input=sc.nextLine();
+String[]patterns={
+"(?i)\\bOR\\b\\s+\\d+\\s*=\\s*\\d+",
+"(?i)\\bOR\\b\\s+['\"].*?['\"]\\s*=\\s*['\"].*?['\"]",
+"(?i)UNION\\s+SELECT",
+"(?i)DROP\\s+TABLE",
+"(?i)INSERT\\s+INTO",
+"(?i)DELETE\\s+FROM",
+"(?i)UPDATE\\s+\\w+\\s+\\SET",
+"--",
+"/\\*",
+";"
+};
+boolean isMalicious=false;
+for(String pattern:patterns){
+if(Pattern.compile(pattern).matcher(input).find()){
+isMalicious=true;
+break;
+}
+}if(isMalicious){
+System.out.println("Warning:Possible SQL Injected detected!");
+System.out.println("Input rejected.");
+}else{
+System.out.println("no common SQL Injection pattern detected.");
+System.out.println("Input accepted for further validation");
+}
+sc.close();
+}
+}
